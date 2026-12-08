@@ -1,0 +1,37 @@
+{
+    // See https://go.microsoft.com/fwlink/?LinkId=733558
+    // for the documentation about the tasks.json format
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Serve",
+            "type": "shell",
+            "command": "bash ./serve.sh",
+            "group": {
+                "kind": "test",
+                "isDefault": true
+            },
+            "isBackground": true
+        },
+        {
+            "label": "Serve (fast)",
+            "type": "shell",
+            "command": "bash ./serve.sh --incremental",
+            "isBackground": true
+        },
+        {
+            "label": "Build",
+            "type": "shell",
+            "command": "bundle exec jekyll build",
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Validate",
+            "type": "shell",
+            "command": "bundle exec jekyll build && bundle exec jekyll doctor && bundle exec ruby scripts/check-site.rb"
+        }
+    ]
+}

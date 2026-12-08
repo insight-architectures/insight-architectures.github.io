@@ -1,7 +1,8 @@
 ---
 ---
 
-@import "_mixins.scss";
+@use "sass:color";
+@use "mixins" as *;
 
 @import url('//fonts.googleapis.com/css2?family=Raleway:wght@300;400;500&family=Roboto:ital,wght@0,300;0,400;0,700;1,400&display=swap');
 
@@ -275,7 +276,7 @@ a#back-top {
 					  margin: 3px 0 0;
 					  @include transition;
 					  opacity: 0;
-					  background-color: darken($color-orange,5%);
+					  background-color: color.adjust($color-orange, $lightness: -5%);
 					}
 					&:hover {
 						&:before,
@@ -318,7 +319,7 @@ a#back-top {
 				border-bottom: solid 1px #333; 
 				font-family: $font-header; 
 				font-weight: 300; 
-				&:hover {background:darken(#414141, 3%);}
+				&:hover {background:color.adjust(#414141, $lightness: -3%);}
 			}
 		}
 	}
@@ -545,7 +546,7 @@ main.footer {
 			  margin: 1px 0 0;
 			  @include transition(all , .4s);
 			  opacity: 0;
-			  background-color: darken($color-orange,5%);
+			  background-color: color.adjust($color-orange, $lightness: -5%);
 			}
 			&:hover {
 				&:before,

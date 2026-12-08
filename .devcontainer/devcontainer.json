@@ -1,28 +1,35 @@
 {
-	"image": "mcr.microsoft.com/devcontainers/jekyll:0-bullseye",
-	"forwardPorts": [4000, 35729],
-	"portsAttributes": {
-		"4000": {
-			"label": "Blog",
-			"onAutoForward": "openBrowserOnce"
-		},
-		"35729": {
-			"label": "Live Reload"
-		}
-	},
-	"features": {
-		"olliglorioso/git-completion/git-completion": "latest",
-		"ghcr.io/devcontainers/features/github-cli:1": {},
-		"ghcr.io/devcontainers/features/node:1": {}
-	},
-	"customizations": {
-		"vscode": {
-			"extensions": [
-				"yzhang.markdown-all-in-one",
-				"streetsidesoftware.code-spell-checker",
-				"DavidAnson.vscode-markdownlint",
-				"shd101wyy.markdown-preview-enhanced"
-			]
-		}
-	}
+    "name": "Insight Architectures",
+    "build": {
+        "dockerfile": "Dockerfile"
+    },
+    "features": {
+        "ghcr.io/devcontainers/features/github-cli:1": {},
+        "ghcr.io/kralizek/hyde/hyde:latest": {}
+    },
+    "forwardPorts": [
+        4000,
+        35729
+    ],
+    "portsAttributes": {
+        "4000": {
+            "label": "Site",
+            "onAutoForward": "openBrowserOnce"
+        },
+        "35729": {
+            "label": "Live Reload"
+        }
+    },
+    "customizations": {
+        "vscode": {
+            "extensions": [
+                "yzhang.markdown-all-in-one",
+                "streetsidesoftware.code-spell-checker",
+                "DavidAnson.vscode-markdownlint",
+                "shd101wyy.markdown-preview-enhanced"
+            ]
+        }
+    },
+    "postCreateCommand": "bundle install",
+    "remoteUser": "vscode"
 }

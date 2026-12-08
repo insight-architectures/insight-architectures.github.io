@@ -1,24 +1,40 @@
-
 url: https://www.insightarchitectures.com
+baseurl: ""
 title: Insight Architectures
-author: Renato Golia
+tagline: Software architecture and development consultancy
 description: 'Insight Architectures is a software architecture and development consultancy that delivers tailor-made software solutions and services to all kinds of businesses.'
-copyright: 'Copyright &copy; 2022 Insight Architectures AB. All Rights Reserved.'
+lang: en-US
+locale: en_US
+timezone: Europe/Stockholm
+
+# jekyll-seo-tag: publisher logo and profiles for the Organization structured data
+logo: /assets/images/logo.png
+social:
+  name: Insight Architectures
+  links:
+    - https://www.linkedin.com/company/insight-architectures/
+    - https://github.com/insight-architectures/
+    - https://twitter.com/insightarchs
 
 markdown: kramdown
-# permalink: pretty
+
+plugins:
+  - jekyll-seo-tag
+  - jekyll-sitemap
 
 exclude:
+  - .devcontainer/
+  - .github/
+  - .vscode/
+  - .editorconfig
+  - .markdownlint.json
   - .sass-cache/
   - .jekyll-cache/
-  - gemfiles/
   - Gemfile
   - Gemfile.lock
   - node_modules/
-  - vendor/bundle/
-  - vendor/cache/
-  - vendor/gems/
-  - vendor/ruby/
+  - scripts/
+  - vendor/
   - serve.sh
   - README.md
 
@@ -29,10 +45,14 @@ settings:
   google-analytics-tracking-id: G-MFC8KNLDFJ
 
 defaults:
+  # Pages and collection documents are not blog posts: keep jekyll-seo-tag
+  # from describing them as BlogPosting in the structured data.
   - scope:
       path: ""
     values:
       layout: default
+      seo:
+        type: WebPage
   - scope:
       path: ""
       type: "customers"
@@ -51,13 +71,3 @@ collections:
     permalink: "/:collection/:title"
   customers:
     output: true
-
-page_gen-dirs: true
-
-page_gen:
-  - data: 'team'
-    template: 'team'
-    name: 'id'
-    dir: 'team'
-    filter: is_active
-    title_expr: record['first_name'] + " " + record['last_name']
