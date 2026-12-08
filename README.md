@@ -38,6 +38,17 @@ the paths in `_includes/head.html` and `_includes/scripts.html`.
 The social preview image is rendered from `docs/social-preview/og-default.html`; see the
 README in that folder.
 
+## Analytics
+
+The site uses PostHog (EU cloud), loaded by `assets/js/analytics.js` from a pinned copy of
+posthog-js in `assets/lib`. Until a visitor accepts the cookie banner, PostHog keeps its state in
+memory only: page views are counted, but nothing is stored in the browser. Clicks on elements with
+a `data-track="<name>"` attribute are sent as `cta_clicked` events.
+
+`assets/js/analytics-config.js` is `null` in the repository, so local and pull request builds load
+no analytics. The deploy job fills it in from the `POSTHOG_PUBLIC_KEY` and `POSTHOG_API_URL`
+Actions variables.
+
 ## Deployment
 
 `.github/workflows/pages.yml` builds and smoke-tests every pull request, and deploys
