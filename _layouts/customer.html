@@ -1,72 +1,59 @@
 ---
 layout: default
 ---
-{% assign projects = site.projects | where: "customer", id | where: "publish", true | sort_natural %}
-{% assign tags = page.tags | sort_natural %}
+{%- assign projects = site.projects | where: "customer", page.id | sort_natural: "title" -%}
+{%- assign tags = page.tags | sort_natural -%}
+<header class="page-header blueprint">
+  <div class="container-ia">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/customers/">Clients</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ page.title }}</li>
+      </ol>
+    </nav>
+    <div class="eyebrow">{{ page.engagement }}</div>
+    <h1 class="page-title">{{ page.title }}</h1>
+    {%- if page.short_description %}<p class="lead-ia">{{ page.short_description }}</p>{% endif %}
+  </div>
+</header>
 
-<nav aria-label="You are here:" role="navigation">
-    <ul class="breadcrumbs">
-        <li><a href="/customers/">Our customers</a></li>
-        <li><span class="show-for-sr">Current: </span>{{page.title}}</li>
-    </ul>
-</nav>
+<section class="py-band">
+  <div class="container-ia">
+    <div class="row g-5">
+      <div class="col-lg-8">
+        <div class="prose">{{ content }}</div>
+      </div>
+      <aside class="col-lg-4">
+        <div class="quiet-card">
+          {%- if page.logo %}<img class="client-logo" src="/assets/images/customers/{{ page.logo }}" alt="{{ page.title }} logo">{% endif %}
+          <dl class="detail-list">
+            {%- if page.period %}<dt>Period</dt><dd>{{ page.period }}</dd>{% endif %}
+            {%- if page.role %}<dt>Role</dt><dd>{{ page.role }}</dd>{% endif %}
+            {%- if page.website %}<dt>Website</dt><dd><a href="{{ page.website }}" rel="noopener">{{ page.website | remove: "https://" | remove: "www." }}</a></dd>{% endif %}
+            {%- if tags.size > 0 %}
+            <dt>Domain</dt>
+            <dd><ul class="tag-list">{% for tag in tags %}<li class="tag">{{ tag }}</li>{% endfor %}</ul></dd>
+            {%- endif %}
+          </dl>
+        </div>
+      </aside>
+    </div>
 
-<div class="grid-x grid-margin-2">
-    <div class="cell large-8 large-order-1 small-order-2">
-        {{ content }}
-    </div>
-    <div class="cell large-4 small-order-1">
-        <div>
-            <div class="card">
-                {%- if page.logo -%}
-                <img src="/assets/images/customers/{{ page.logo }}" style="padding: 15px">
-                {%- endif -%}
-                {%- if page.short_description -%}
-                <div class="card-section">{{page.short_description}}</div>
-                {%- endif -%}
-                {%- if page.website -%}
-                <div class="card-section">
-                    <a href="{{ page.website }}" title="Visit {{ page.title }}" target="_blank">{{page.website}}</a>
-                </div>
-                {%- endif -%}
-                {%- if page.tags.size > 0 -%}
-                <div class="card-section">
-                {%- for tag in tags -%}
-                    <span class="tag">{{tag}}</span>
-                {%- endfor -%}
-                </div>
-                {%- endif -%}
-            </div>
+    {%- if projects.size > 0 %}
+    <div class="mt-5 pt-3">
+      <h2 class="h2-section">Projects</h2>
+      <div class="row g-4">
+        {%- for project in projects %}
+        <div class="col-md-6">
+          <a class="quiet-card" href="{{ project.url }}">
+            <h3 class="card-title-ia">{{ project.title }}</h3>
+            <p>{{ project.short_description }}</p>
+            <span class="card-link">Read the case study</span>
+          </a>
         </div>
+        {%- endfor %}
+      </div>
     </div>
-    {%- if projects.size > 0 -%}
-    <div class="cell large-12 small-12 large-order-3 small-order-3 no-link">
-        <h3>Projects</h3>
-        {%- for project in projects -%}
-        <a href="{{ project.url }}">
-            <div class="card-section">
-                <h4>{{project.title}}</h4>
-                {{project.short_description}}
-                <div style="margin-top: 5px;">
-                {% assign tags = project.tags | sort_natural %}
-                {%- for tag in tags -%}
-                    <span class="tag">{{tag}}</span>
-                {%- endfor -%}
-                </div>
-            </div>
-        </a>
-        {% endfor %}
-    </div>
-    {%- endif -%}
-    {%- if page.reviews.size > 0 -%}
-    <div class="cell large-12 small-12 large-order-3 small-order-4">
-        <h3>Reviews</h3>
-        {%- for review in page.reviews -%}
-        <div class="card-section">
-            <h4>{{review.author.name}} ({{ review.author.title}})</h4>
-            {{review.text}}
-        </div>
-        {%- endfor -%}
-    </div>
-    {%- endif -%}
-</div>
+    {%- endif %}
+  </div>
+</section>

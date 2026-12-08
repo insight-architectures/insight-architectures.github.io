@@ -1,25 +1,47 @@
 ---
 layout: default
 ---
-{%- assign customer = site.customers | where: "id", customer | first -%}
-<nav aria-label="You are here:" role="navigation">
-    <ul class="breadcrumbs">
-        <li><a href="/customers/">Our customers</a></li>
-        <li><a href="{{customer.url}}">{{customer.title}}</a></li>
-        <li><span class="show-for-sr">Current: </span>{{page.title}}</li>
-    </ul>
-</nav>
+{%- assign customer = site.customers | where: "id", page.customer | first -%}
+{%- assign tags = page.tags | sort_natural -%}
+<header class="page-header blueprint">
+  <div class="container-ia">
+    <nav aria-label="Breadcrumb">
+      <ol class="breadcrumb">
+        <li class="breadcrumb-item"><a href="/customers/">Clients</a></li>
+        <li class="breadcrumb-item"><a href="{{ customer.url }}">{{ customer.title }}</a></li>
+        <li class="breadcrumb-item active" aria-current="page">{{ page.title }}</li>
+      </ol>
+    </nav>
+    <div class="eyebrow">Case study</div>
+    <h1 class="page-title">{{ page.title }}</h1>
+    {%- if page.short_description %}<p class="lead-ia">{{ page.short_description }}</p>{% endif %}
+  </div>
+</header>
 
-{{content}}
-
-{%- if page.reviews.size > 0 -%}
-<div class="cell large-12 small-12 large-order-3 small-order-4">
-    <h3>Reviews</h3>
-    {%- for review in page.reviews -%}
-    <div>
-        <h4>{{review.author.name}} ({{ review.author.title}})</h4>
-        {{review.text}}
+<section class="py-band">
+  <div class="container-ia">
+    <div class="row g-5">
+      <div class="col-lg-8">
+        <div class="prose">{{ content }}</div>
+      </div>
+      <aside class="col-lg-4">
+        {%- if tags.size > 0 %}
+        <div class="quiet-card">
+          <dl class="detail-list">
+            <dt>Client</dt><dd><a href="{{ customer.url }}">{{ customer.title }}</a></dd>
+            <dt>Technology</dt>
+            <dd><ul class="tag-list">{% for tag in tags %}<li class="tag">{{ tag }}</li>{% endfor %}</ul></dd>
+          </dl>
+        </div>
+        {%- endif %}
+      </aside>
     </div>
-    {%- endfor -%}
-</div>
-{%- endif -%}
+
+    {%- for review in page.reviews %}
+    <figure class="quote mt-5 col-lg-8">
+      <blockquote class="mb-0"><p>{{ review.text | strip }}</p></blockquote>
+      <figcaption><strong>{{ review.author.name }}</strong>, {{ review.author.title }}, {{ customer.title }}</figcaption>
+    </figure>
+    {%- endfor %}
+  </div>
+</section>

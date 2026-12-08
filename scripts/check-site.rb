@@ -14,7 +14,10 @@ Encoding.default_external = Encoding::UTF_8
 site = File.expand_path("../_site", __dir__)
 abort "Build the site first with bundle exec jekyll build" unless File.directory?(site)
 
-PAGES = %w[/ /team/ /customers/ /customers/varden/ /contact-us/].freeze
+PAGES = %w[/ /about/ /customers/ /customers/varden/ /customers/rovio/ /customers/varden/booking-platform/ /contact-us/].freeze
+
+# Moved pages and where they must redirect to.
+REDIRECTS = { "/team/" => "/about/" }.freeze
 
 server = WEBrick::HTTPServer.new(
   BindAddress: "127.0.0.1",
@@ -48,6 +51,7 @@ begin
     abort "#{path} has no page heading" unless html.match?(/<h1\b/)
     abort "#{path} has no title" unless html.match?(%r{<title>[^<]+</title>})
     abort "#{path} has no canonical URL" unless html.match?(/<link rel="canonical"/)
+    abort "#{path} has no social preview image" unless html.include?('<meta property="og:image"')
   end
 
   sitemap = check.call("/sitemap.xml", "/")
@@ -55,6 +59,11 @@ begin
     abort "sitemap.xml does not list #{path}" unless sitemap.include?("<loc>https://www.insightarchitectures.com#{path}</loc>")
   end
   abort "404.html is missing" unless File.file?("#{site}/404.html")
+
+  REDIRECTS.each do |from, to|
+    html = check.call(from, "/")
+    abort "#{from} does not redirect to #{to}" unless html&.include?("https://www.insightarchitectures.com#{to}")
+  end
 
   Dir.glob("#{site}/**/*.{html,css}").each do |file|
     source = file.delete_prefix(site).tr("\\", "/")
@@ -65,6 +74,11 @@ begin
       content.scan(/url\(\s*["']?([^"')]+)["']?\s*\)/i).flatten
     end
     references.each { |reference| check.call(reference, source) }
+
+    # Social preview images are absolute production URLs: check that the file exists locally.
+    content.scan(%r{<meta property="og:image" content="https://www\.insightarchitectures\.com([^"]+)"}).flatten.each do |image|
+      abort "#{source}: og:image #{image} is missing" unless File.file?("#{site}#{image}")
+    end
   end
 
   manifest = "/assets/favicons/manifest.json"

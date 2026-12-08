@@ -1,0 +1,19 @@
+<nav class="navbar navbar-expand-md navbar-ia sticky-top" aria-label="Main">
+  <div class="container-ia d-flex flex-wrap align-items-center justify-content-between w-100">
+    <a class="brand" href="/">
+      <img src="/assets/images/logo.svg" alt="" width="34" height="34">
+      <span>{{ site.title }}</span>
+    </a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="mainNav">
+      <div class="ms-auto d-flex flex-column flex-md-row align-items-md-center nav-links">
+        {%- for item in site.data.nav.links %}
+        <a href="{{ item.url }}" class="nav-link-ia{% if item.section and page.url contains item.section %} active{% endif %}"{% if item.section and page.url contains item.section %} aria-current="page"{% endif %}>{{ item.label }}</a>
+        {%- endfor %}
+        <a href="{{ site.data.nav.cta.url }}" class="btn btn-ia btn-nav mt-2 mt-md-0">{{ site.data.nav.cta.label }}</a>
+      </div>
+    </div>
+  </div>
+</nav>

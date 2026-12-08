@@ -1,19 +1,42 @@
-<div class="footer-wrapper">
-    <div class="foot-left">
-        {% comment %}
-        <a href="#">
-            <span class="logo-circle">
-                <img src="/assets/images/logo.png" class="logo" />
-            </span>
-            <span class="logo-text">{{ site.title | upcase }}</span>
+{%- assign company = site.data.company -%}
+<footer class="footer-ia mt-auto">
+  <div class="container-ia">
+    <div class="row gy-4">
+      <div class="col-lg-5">
+        <a class="brand" href="/">
+          <img src="/assets/images/logo-on-dark.svg" alt="" width="34" height="34">
+          <span>{{ site.title }}</span>
         </a>
-        {% endcomment %}
-        <div class="foot-social-media fa-2x">
-            <a href="mailto:{{ site.data.company.contacts.email }}" title="Email"><i class="fas fa-envelope-square"></i></a>
-            <a href="{{ site.data.company.social.linkedin.url }}" title="LinkedIn" target="_blank"><i class="fab fa-linkedin"></i></a>
-            <a href="{{ site.data.company.social.github.url }}" title="GitHub" target="_blank"><i class="fab fa-github-square"></i></a>
-            <a href="{{ site.data.company.social.twitter.url }}" title="Twitter" target="_blank"><i class="fab fa-twitter-square"></i></a>
-        </div>
+        <p class="footer-tagline">{{ site.tagline }}. Stockholm, Sweden.</p>
+      </div>
+      <div class="col-6 col-lg-2 offset-lg-1">
+        <div class="footer-heading">Company</div>
+        <ul class="footer-links">
+          {%- for item in site.data.nav.links %}
+          <li><a href="{{ item.url }}">{{ item.label }}</a></li>
+          {%- endfor %}
+          <li><a href="{{ site.data.nav.cta.url }}">{{ site.data.nav.cta.label }}</a></li>
+        </ul>
+      </div>
+      <div class="col-6 col-lg-2">
+        <div class="footer-heading">Elsewhere</div>
+        <ul class="footer-links">
+          <li><a href="{{ company.social.linkedin.url }}" rel="noopener">LinkedIn</a></li>
+          <li><a href="{{ company.social.github.url }}" rel="noopener">GitHub</a></li>
+          <li><a href="https://xilo.work" rel="noopener">Xilo</a></li>
+          <li><a href="https://renatogolia.com" rel="noopener">Blog</a></li>
+        </ul>
+      </div>
+      <div class="col-lg-2">
+        <div class="footer-heading">Contact</div>
+        <ul class="footer-links">
+          <li><a href="mailto:{{ company.contacts.email }}">{{ company.contacts.email }}</a></li>
+        </ul>
+      </div>
     </div>
-    <div class="foot-right">&nbsp;</div>
-</div>
+    <div class="footer-legal">
+      <span>&copy; {{ site.time | date: '%Y' }} {{ company.name }}</span>
+      <span>Org. no. {{ company.org-num }} &middot; VAT {{ company.vat-id }}</span>
+    </div>
+  </div>
+</footer>

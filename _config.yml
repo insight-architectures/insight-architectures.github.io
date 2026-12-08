@@ -1,7 +1,7 @@
 url: https://www.insightarchitectures.com
 baseurl: ""
 title: Insight Architectures
-tagline: Software architecture and development consultancy
+tagline: Software products and architecture consulting
 description: 'Insight Architectures is a software architecture and development consultancy that delivers tailor-made software solutions and services to all kinds of businesses.'
 lang: en-US
 locale: en_US
@@ -14,13 +14,13 @@ social:
   links:
     - https://www.linkedin.com/company/insightarchitectures/
     - https://github.com/insight-architectures/
-    - https://twitter.com/insightarchs
 
 markdown: kramdown
 
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
+  - jekyll-redirect-from
 
 exclude:
   - .devcontainer/
@@ -34,6 +34,7 @@ exclude:
   - Gemfile.lock
   - node_modules/
   - scripts/
+  - docs/
   - vendor/
   - serve.sh
   - README.md
@@ -53,6 +54,12 @@ defaults:
       layout: default
       seo:
         type: WebPage
+      # Site-wide social preview image; a page can override it with its own `image`.
+      image:
+        path: /assets/images/social/og-default.png
+        width: 1200
+        height: 630
+        alt: Insight Architectures — software products and architecture consulting, Stockholm
   - scope:
       path: ""
       type: "customers"

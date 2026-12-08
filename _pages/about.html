@@ -1,0 +1,64 @@
+---
+layout: page
+permalink: /about/
+title: About
+heading: Renato Golia
+eyebrow: About
+lead: Founder of Insight Architectures. Software architect working with .NET, AWS and Azure.
+description: Renato Golia founded Insight Architectures in 2020. A software architect working with .NET, AWS and Azure, he builds Xilo and takes on selective architecture work.
+redirect_from:
+  - /team/
+---
+{%- assign me = site.data.team | first -%}
+<section class="py-band">
+  <div class="container-ia">
+    <div class="founder">
+      <img class="founder-photo" src="/assets/images/team/{{ me.id }}.jpg" alt="{{ me.first_name }} {{ me.last_name }}" width="300" height="400">
+      <div class="prose">
+        <p>I'm a software architect from Naples, Italy, living in Stockholm since 2008.</p>
+        <p>I started my career as a .NET developer and gradually moved through software architecture, technical leadership, consulting and product development. I founded Insight Architectures in 2020 to return to hands-on architecture and software development, applying what I had learned along the way.</p>
+        <p>A recurring theme in my work is reducing the amount of infrastructure and framework plumbing application developers need to deal with. Over the years that has taken different forms: shared libraries and templates, cloud platforms, API tooling, deployment infrastructure, and architectural patterns that make systems easier to evolve and operate.</p>
+        <p>I also maintain a number of open-source .NET projects, mostly around AWS, ASP.NET Core, APIs and developer tooling, and I write about the problems I meet while building and operating real systems.</p>
+        <div class="link-row">
+          <a href="mailto:{{ me.email }}">Email</a>
+          <a href="{{ me.linkedin }}" rel="noopener">LinkedIn</a>
+          <a href="{{ me.github }}" rel="noopener">GitHub</a>
+          <a href="{{ me.homepage }}" rel="noopener">Blog</a>
+          <a href="{{ me.resume }}" rel="noopener">Résumé (PDF)</a>
+          <a href="{{ me.calendly }}" rel="noopener">Book a call</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-band band-white">
+  <div class="container-ia">
+    <div class="eyebrow">Experience</div>
+    <h2 class="h2-section mb-5">Where I've worked</h2>
+    <div class="col-lg-9">
+      <ol class="timeline">
+        <li>
+          <div class="timeline-period">2025 – present</div>
+          <h3>Xilo</h3>
+          <p>A multi-tenant SaaS for understanding where working time goes. I design, build and operate it through Insight Architectures: application architecture, authentication, tenant isolation, subscriptions and billing, encryption, auditing, integrations, infrastructure and product analytics.</p>
+        </li>
+        <li>
+          <div class="timeline-period">2024 – 2026</div>
+          <h3>EduConvert, co-founder</h3>
+          <p>A CRM for training providers, shaped as a product and designed and built as a platform from the first day, on .NET and AWS with infrastructure managed through Terraform.</p>
+        </li>
+        <li>
+          <div class="timeline-period">2020 – present</div>
+          <h3>Insight Architectures, founder</h3>
+          <p>Architecture consulting for companies including <a href="/customers/varden/">Vården.se</a> and <a href="/customers/rovio/">Rovio Entertainment</a>, open-source .NET libraries and Terraform modules, and the free guide <a href="https://docs.insightarchitectures.com/unit-testing-csharp" rel="noopener"><em>Unit Testing in C#</em></a>.</p>
+        </li>
+        <li>
+          <div class="timeline-period">2008 – 2020</div>
+          <h3>Educations Media Group</h3>
+          <p>Twelve years from .NET developer to software architect, team manager and, from 2017, CTO, responsible for a technology organization of 20–25 people. Along the way I introduced Domain-Driven Design, continuous delivery, infrastructure as code, .NET Core, Docker and deeper use of AWS.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>

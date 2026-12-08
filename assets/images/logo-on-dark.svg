@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="Insight Architectures">
+  <style>.link{stroke:#E9E6E1;stroke-width:11;stroke-linecap:round}.cube{fill:#1B2230;stroke:#F68712;stroke-width:6.5;stroke-linejoin:round}.edge{fill:none;stroke:#F68712;stroke-width:6.5;stroke-linejoin:round;stroke-linecap:round}</style>
+  <path class="link" d="M28 64 L98 31 M28 64 L96 97 M98 31 L96 97"/>
+  <path class="cube" d="M28.0 40.0 L48.8 52.0 L48.8 76.0 L28.0 88.0 L7.2 76.0 L7.2 52.0 Z"/><path class="edge" d="M7.2 52.0 L28.0 64.0 L48.8 52.0 M28.0 64.0 L28.0 88.0"/><path class="cube" d="M98.0 7.0 L118.8 19.0 L118.8 43.0 L98.0 55.0 L77.2 43.0 L77.2 19.0 Z"/><path class="edge" d="M77.2 19.0 L98.0 31.0 L118.8 19.0 M98.0 31.0 L98.0 55.0"/><path class="cube" d="M96.0 73.0 L116.8 85.0 L116.8 109.0 L96.0 121.0 L75.2 109.0 L75.2 85.0 Z"/><path class="edge" d="M75.2 85.0 L96.0 97.0 L116.8 85.0 M96.0 97.0 L96.0 121.0"/>
+</svg>
