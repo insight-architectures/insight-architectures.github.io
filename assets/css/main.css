@@ -394,6 +394,39 @@ a.quiet-card:hover .card-link::after { transform: translateX(3px); }
 .timeline h3 { font-size: 1.2rem; margin: 0.25rem 0 0.5rem; }
 .timeline p { margin-bottom: 0; }
 
+/* ---------- Principles (Approach) ---------- */
+
+.principles { list-style: none; padding: 0; margin: 0; max-width: 52rem; }
+.principle {
+  display: grid;
+  grid-template-columns: 4.5rem 1fr;
+  gap: 1.5rem;
+  padding: 2.5rem 0;
+  border-top: 1px solid var(--ia-border);
+}
+.principle:first-child { padding-top: 0; border-top: 0; }
+.principle-number {
+  font-family: var(--ia-font-mono);
+  font-size: 1.5rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--ia-orange-text);
+}
+.principle h2 { font-size: 1.5rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.85rem; }
+.principle p { margin-bottom: 1rem; }
+.principle p:last-child { margin-bottom: 0; }
+.principle-proof {
+  padding-left: 1rem;
+  border-left: 2px solid var(--ia-orange);
+  color: var(--ia-text-secondary);
+  font-size: 0.975rem;
+}
+
+@media (max-width: 575.98px) {
+  .principle { grid-template-columns: 1fr; gap: 0.35rem; }
+  .principle-number { font-size: 1.1rem; }
+}
+
 /* ---------- Prose (Markdown content) ---------- */
 
 .prose { max-width: 46rem; }

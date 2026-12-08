@@ -4,6 +4,9 @@ links:
     url: /#products
   - label: Consulting
     url: /#consulting
+  - label: Approach
+    url: /approach/
+    section: /approach/
   - label: Clients
     url: /customers/
     section: /customers/

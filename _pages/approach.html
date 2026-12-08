@@ -1,0 +1,116 @@
+---
+layout: page
+permalink: /approach/
+title: How I work
+eyebrow: Approach
+lead: The habits behind the systems I design. None of them is a rule; I've kept them because they kept paying off, from twelve years growing one platform to consulting and running my own products.
+description: How Insight Architectures approaches software architecture, from volatility-based design and Residuality Theory to contract-first boundaries, developer experience, testing and infrastructure as code.
+---
+{%- assign blog = "https://renatogolia.com" -%}
+<section class="py-band">
+  <div class="container-ia">
+    <ol class="principles">
+
+      <li class="principle">
+        <div class="principle-number" aria-hidden="true">01</div>
+        <div>
+          <h2>Design around what will change</h2>
+          <p>A system designed around what it does today tends to fight every change to it. I decompose systems around their volatilities instead: the areas most likely to change, kept behind boundaries so that a change stays where it happens. It is the core of the IDesign method I learned in Juval Löwy's Architect's Master Class, and it has shaped how I draw boundaries ever since.</p>
+          <p>The same thinking applies to the plan. Building a system is a design problem too: there are several ways to sequence the work, each with its own cost, duration and risk, and the people paying for it should choose between them knowingly. A plan is kept up to date as priorities and people change, not filed away.</p>
+          <p class="principle-proof">In practice: the <a href="/customers/varden/booking-platform/">Vården Booking Platform</a> isolated what varied between booking providers, which let the team go from four integrations to ten in weeks rather than months.</p>
+        </div>
+      </li>
+
+      <li class="principle">
+        <div class="principle-number" aria-hidden="true">02</div>
+        <div>
+          <h2>Stress the assumptions</h2>
+          <p>Every system starts from certainties: who the customers are, how they behave, where it runs, which rules apply, how much load it takes. They hold until one of them changes. I don't design for an imagined future, because speculative flexibility has a real cost. But I don't design only for what is known today either.</p>
+          <p>Barry O'Reilly's Residuality Theory gave a structure to questions I had always asked: what if this assumption disappears? I throw stressors at a design, including unlikely ones, and follow the chain of consequences. A stressor is not a forecast; it is a tool for discovering assumptions. Sometimes the answer is that the architecture has to change. Sometimes it is that the failure is acceptable and the business shouldn't pay to prevent it. Both are worth knowing before deciding.</p>
+          <p class="principle-proof">More: <a href="{{ blog }}/2026/08/11/why-residuality-theory-resonates-with-me/" rel="noopener">Why Residuality Theory resonates with me</a>.</p>
+        </div>
+      </li>
+
+      <li class="principle">
+        <div class="principle-number" aria-hidden="true">03</div>
+        <div>
+          <h2>Walk the design before code creates inertia</h2>
+          <p>The first line of code starts creating inertia, and data, contracts, integrations and habits add more. So I walk around a design many times while changing it is still cheap. The tenth look is not the first one repeated: in between, a conversation, a question from a developer or a clarified rule has moved me somewhere new. I stop when another walk no longer changes what I can see, and then we build.</p>
+          <p>I use AI the same way. If implementation gets cheaper, part of the time saved can go into questioning the design, exploring the alternative we would otherwise have skipped, rather than only into shipping the next feature sooner.</p>
+          <p class="principle-proof">More: <a href="{{ blog }}/2026/10/26/ai-engineering-beyond-faster-code/" rel="noopener">Beyond faster code: AI and the engineering we could be doing</a>.</p>
+        </div>
+      </li>
+
+      <li class="principle">
+        <div class="principle-number" aria-hidden="true">04</div>
+        <div>
+          <h2>Own the design, borrow the team's eyes</h2>
+          <p>I don't believe in architecture by committee: someone has to be responsible for the design. But nobody can design well alone. Product sees customers and the market, project and engineering managers see sequencing, staffing and ownership, developers see friction and coupling, QA sees the states and edge cases, operations sees how things fail at runtime. I want all of that as input before I decide.</p>
+          <p>Once implementation starts, I ask the developers how the system feels to work with. A designer becomes fluent in their own abstractions; someone who wasn't in my head when I made them is a much better test.</p>
+        </div>
+      </li>
+
+      <li class="principle">
+        <div class="principle-number" aria-hidden="true">05</div>
+        <div>
+          <h2>Make boundaries agreements</h2>
+          <p>Where teams meet, the contract matters more than either implementation. I treat it as its own artifact: an OpenAPI document or a set of protobuf files, versioned and reviewed like code, owned by the producer and open to the consumers who depend on it. Changes are proposed as pull requests, where everyone affected can see the diff before it hardens into code.</p>
+          <p>Contract-first doesn't mean contract-final: a contract can start small and change as implementation teaches us something. But it has to affect the build. If the server can drift from the document, the document is only a description.</p>
+          <p class="principle-proof">In practice: <a href="https://github.com/Kralizek/MinimalOpenApi" rel="noopener">MinimalOpenAPI</a> generates the HTTP plumbing of ASP.NET Core Minimal APIs from the OpenAPI document. More: <a href="{{ blog }}/2026/09/21/contract-first-api-collaboration/" rel="noopener">Contract-first APIs are about collaboration, not YAML</a>.</p>
+        </div>
+      </li>
+
+      <li class="principle">
+        <div class="principle-number" aria-hidden="true">06</div>
+        <div>
+          <h2>Remove plumbing, not semantics</h2>
+          <p>Developers should spend their time on what makes the product valuable, not on wiring infrastructure. A recurring part of my work is taking that plumbing away: shared libraries, project templates, platform capabilities. Where a good library already exists, I integrate it rather than build another one.</p>
+          <p>The line I watch is between plumbing and meaning. An abstraction that hides the platform becomes a cage the first time you need what it hides. Good tooling removes the repetitive mechanics and keeps the semantics of the underlying system, and a way back to it, in plain view. The same goes for the inner loop: the whole system should run and be debuggable on a laptop, and tracing, metrics and logs are designed in from the start rather than added after the first incident.</p>
+          <p class="principle-proof">In practice: <a href="{{ blog }}/2026/08/08/programming-model-dotnet-aws-lambda-functions/" rel="noopener">a programming model for .NET AWS Lambda functions</a> that isn't an AWS abstraction layer, and <a href="{{ blog }}/2026/08/12/opentelemetry-dotnet-aws-lambda-functions/" rel="noopener">OpenTelemetry for the same functions</a>.</p>
+        </div>
+      </li>
+
+      <li class="principle">
+        <div class="principle-number" aria-hidden="true">07</div>
+        <div>
+          <h2>Tests describe behavior</h2>
+          <p>Automated tests are not there to prove that code works once; they assert the behavior we expect and flag when it changes. I layer them: fast unit tests that keep the scenario visible and move incidental setup into fixtures, integration tests that run the real application in memory, and a smaller set of end-to-end checks.</p>
+          <p>With coding agents writing more of the code, that matters even more. Tests become a snapshot of the system's current behavior that shows what an agent changed, including the things nobody meant to touch.</p>
+          <p class="principle-proof">More: the free guide <a href="https://docs.insightarchitectures.com/unit-testing-csharp" rel="noopener"><em>Unit Testing in C#</em></a> and <a href="{{ blog }}/2026/09/14/scenario-focused-unit-tests-autofixture/" rel="noopener">keeping unit tests focused on the scenario</a>.</p>
+        </div>
+      </li>
+
+      <li class="principle">
+        <div class="principle-number" aria-hidden="true">08</div>
+        <div>
+          <h2>Declare it, plan it, review it</h2>
+          <p>Infrastructure, delivery and configuration are part of the system, so they get the same treatment as the code: declared in files, changed through pull requests, applied by pipelines. I describe cloud resources with Terraform, build pipelines that take every change from commit to production the same way, and prefer releases that can be versioned and rolled out progressively over deployments that replace the previous version all at once.</p>
+          <p>Declaring things doesn't mean making them identical. Similar systems should share a clear baseline while keeping the differences they legitimately need.</p>
+          <p class="principle-proof">In practice: <a href="{{ blog }}/2026/10/09/github-repositories-are-infrastructure-too/" rel="noopener">Octosmith</a> applies the describe, plan and apply model to the configuration of GitHub repositories.</p>
+        </div>
+      </li>
+
+      <li class="principle">
+        <div class="principle-number" aria-hidden="true">09</div>
+        <div>
+          <h2>"It could work" isn't "we should build it"</h2>
+          <p>A design can satisfy every requirement I chose to look at and still be the wrong thing to build. Technical feasibility and organizational acceptability are different questions: who is allowed to use it, whose identity it acts with, who approved it, what happens when people and permissions change. A system assembled from legitimate parts can still have a trust model nobody intended to authorize.</p>
+          <p>Sometimes the best outcome of a design exercise is discovering that you can stop needing the thing altogether.</p>
+          <p class="principle-proof">More: <a href="{{ blog }}/2026/10/30/halloween-2026-it-could-work-but-should-we-build-it/" rel="noopener">It could work! But should we build it?</a></p>
+        </div>
+      </li>
+
+    </ol>
+  </div>
+</section>
+
+<section class="py-band-lg band-dark blueprint">
+  <div class="container-ia container-narrow text-center">
+    <h2 class="h2-section">Want to see how this applies to your system?</h2>
+    <p class="lead-ia">An architecture review is a good way to start: an outside look at where the complexity sits, and what to change first.</p>
+    <div class="hero-actions justify-content-center">
+      <a class="btn btn-ia" href="/contact-us/" data-track="approach_contact">Get in touch</a>
+      <a class="btn btn-ia-outline" href="/customers/" data-track="approach_clients">See the client work</a>
+    </div>
+  </div>
+</section>
