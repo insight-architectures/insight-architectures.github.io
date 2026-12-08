@@ -1,0 +1,38 @@
+name: Validate devcontainer
+
+on:
+  workflow_dispatch:
+  pull_request:
+    branches:
+      - main
+    paths:
+      - '.devcontainer/**'
+      - '.github/workflows/devcontainer.yml'
+      - 'Gemfile'
+      - 'Gemfile.lock'
+      - 'serve.sh'
+      - '.vscode/tasks.json'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Build devcontainer and site
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Build and validate devcontainer
+        uses: devcontainers/ci@v0.3
+        with:
+          push: never
+          runCmd: |
+            set -e
+            ruby -v
+            gh --version
+            bundle --version
+            bundle check
+            bundle exec jekyll build
+            bundle exec jekyll doctor
+            bundle exec ruby scripts/check-site.rb

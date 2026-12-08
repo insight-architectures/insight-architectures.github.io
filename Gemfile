@@ -1,28 +1,20 @@
 source "https://rubygems.org"
 
-# # This is the default theme for new Jekyll sites. You may change this to anything you like.
-# gem "minima", "~> 2.5"
-# gem "github-pages", group: :jekyll_plugins
-# # If you have any plugins, put them here!
-# group :jekyll_plugins do
-#   gem "jekyll-feed", "~> 0.12"
-# end
+ruby "~> 3.4.0"
 
-# # Windows and JRuby does not include zoneinfo files, so bundle the tzinfo-data gem
-# # and associated library.
-# platforms :mingw, :x64_mingw, :mswin, :jruby do
-#   gem "tzinfo", "~> 1.2"
-#   gem "tzinfo-data"
-# end
-
-# # Performance-booster for watching directories on Windows
-# gem "wdm", "~> 0.1.1", :platforms => [:mingw, :x64_mingw, :mswin]
+# The site is built by GitHub Actions, not the legacy GitHub Pages gem.
+gem "jekyll", "~> 4.4.1"
 
 group :jekyll_plugins do
-    gem 'jekyll-sass-converter'
-    gem "github-pages"
-    gem "jekyll-datapage-generator"
+  gem "jekyll-seo-tag", "~> 2.9"            # Meta tags, Open Graph, structured data
+  gem "jekyll-sitemap", "~> 1.4"            # sitemap.xml
 end
 
-gem "tzinfo-data"
-gem "wdm", "~> 0.1.0" if Gem.win_platform?
+# Windows and JRuby do not include zoneinfo files.
+platforms :windows, :jruby do
+  gem "tzinfo", ">= 1", "< 3"
+  gem "tzinfo-data"
+end
+
+# Performance-booster for watching directories on Windows
+gem "wdm", "~> 0.2", platforms: [:windows]
