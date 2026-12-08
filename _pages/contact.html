@@ -13,7 +13,7 @@ description: Contact Insight Architectures by email or book a call.
   <div class="container-ia">
     <div class="row g-4">
       <div class="col-md-6 col-lg-4">
-        <a class="quiet-card" href="mailto:{{ company.contacts.email }}">
+        <a class="quiet-card" href="mailto:{{ company.contacts.email }}" data-track="contact_email">
           <div class="eyebrow">Email</div>
           <h2 class="card-title-ia">{{ company.contacts.email }}</h2>
           <p>The best way to start: a few lines about your system and what you need.</p>
@@ -21,7 +21,7 @@ description: Contact Insight Architectures by email or book a call.
         </a>
       </div>
       <div class="col-md-6 col-lg-4">
-        <a class="quiet-card" href="{{ me.calendly }}" rel="noopener">
+        <a class="quiet-card" href="{{ me.calendly }}" rel="noopener" data-track="contact_book_call">
           <div class="eyebrow">Call</div>
           <h2 class="card-title-ia">Book a call</h2>
           <p>Pick a time for a short introductory call.</p>

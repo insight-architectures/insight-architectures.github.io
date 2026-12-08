@@ -12,7 +12,7 @@
         {%- for item in site.data.nav.links %}
         <a href="{{ item.url }}" class="nav-link-ia{% if item.section and page.url contains item.section %} active{% endif %}"{% if item.section and page.url contains item.section %} aria-current="page"{% endif %}>{{ item.label }}</a>
         {%- endfor %}
-        <a href="{{ site.data.nav.cta.url }}" class="btn btn-ia btn-nav mt-2 mt-md-0">{{ site.data.nav.cta.label }}</a>
+        <a href="{{ site.data.nav.cta.url }}" class="btn btn-ia btn-nav mt-2 mt-md-0" data-track="nav_contact">{{ site.data.nav.cta.label }}</a>
       </div>
     </div>
   </div>

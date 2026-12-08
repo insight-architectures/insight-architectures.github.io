@@ -23,7 +23,7 @@
         <ul class="footer-links">
           <li><a href="{{ company.social.linkedin.url }}" rel="noopener">LinkedIn</a></li>
           <li><a href="{{ company.social.github.url }}" rel="noopener">GitHub</a></li>
-          <li><a href="https://xilo.work" rel="noopener">Xilo</a></li>
+          <li><a href="https://xilo.work/?utm_source=insightarchitectures.com&amp;utm_medium=referral&amp;utm_content=footer" rel="noopener" data-track="footer_xilo">Xilo</a></li>
           <li><a href="https://renatogolia.com" rel="noopener">Blog</a></li>
         </ul>
       </div>
@@ -36,7 +36,7 @@
     </div>
     <div class="footer-legal">
       <span>&copy; {{ site.time | date: '%Y' }} {{ company.name }}</span>
-      <span>Org. no. {{ company.org-num }} &middot; VAT {{ company.vat-id }}</span>
+      <span>Org. no. {{ company.org-num }} &middot; VAT {{ company.vat-id }}<button type="button" class="footer-link-button" data-consent-settings hidden>Cookie settings</button></span>
     </div>
   </div>
 </footer>

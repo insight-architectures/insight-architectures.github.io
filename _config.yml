@@ -42,9 +42,6 @@ exclude:
 include:
   - _pages
 
-settings:
-  google-analytics-tracking-id: G-MFC8KNLDFJ
-
 defaults:
   # Pages and collection documents are not blog posts: keep jekyll-seo-tag
   # from describing them as BlogPosting in the structured data.

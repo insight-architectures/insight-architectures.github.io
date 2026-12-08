@@ -10,7 +10,7 @@ description: Insight Architectures is a Stockholm software company. It builds an
     <h1 class="display-ia">Architecture that survives contact with production.</h1>
     <p class="lead-ia">Insight Architectures is my company. Through it I build and run my own software products, and I help a few teams at a time design cloud systems on .NET, AWS and Azure.</p>
     <div class="hero-actions">
-      <a class="btn btn-ia" href="/contact-us/">Talk about your system</a>
+      <a class="btn btn-ia" href="/contact-us/" data-track="hero_contact">Talk about your system</a>
       <a class="btn btn-ia-outline" href="#products">See what I build</a>
     </div>
   </div>
@@ -22,7 +22,7 @@ description: Insight Architectures is a Stockholm software company. It builds an
     <h2 class="h2-section">Built, shipped and operated here</h2>
     <p class="lead-ia col-lg-8">Products are where architectural decisions stop being theoretical: I design them, build them and run them, and I live with the trade-offs.</p>
 
-    <a class="quiet-card product-card mt-4" href="https://xilo.work" rel="noopener">
+    <a class="quiet-card product-card mt-4" href="https://xilo.work/?utm_source=insightarchitectures.com&amp;utm_medium=referral&amp;utm_content=home_product_card" rel="noopener" data-track="xilo">
       <div>
         <div class="product-mark">Xilo<span class="dot" aria-hidden="true"></span></div>
         <p class="text-meta mt-1 mb-3">See your time clearly.</p>
@@ -64,7 +64,7 @@ description: Insight Architectures is a Stockholm software company. It builds an
         </div>
       </div>
     </div>
-    <a class="card-link" href="/contact-us/">Tell me about your system</a>
+    <a class="card-link" href="/contact-us/" data-track="consulting_contact">Tell me about your system</a>
   </div>
 </section>
 
@@ -141,8 +141,8 @@ description: Insight Architectures is a Stockholm software company. It builds an
     <h2 class="h2-section">Have a system that needs an architect's eye?</h2>
     <p class="lead-ia">Tell me what you're building and where it hurts. I'll tell you honestly whether I can help.</p>
     <div class="hero-actions justify-content-center">
-      <a class="btn btn-ia" href="mailto:{{ site.data.company.contacts.email }}">Email me</a>
-      <a class="btn btn-ia-outline" href="{{ founder.calendly }}" rel="noopener">Book a call</a>
+      <a class="btn btn-ia" href="mailto:{{ site.data.company.contacts.email }}" data-track="cta_email">Email me</a>
+      <a class="btn btn-ia-outline" href="{{ founder.calendly }}" rel="noopener" data-track="cta_book_call">Book a call</a>
     </div>
   </div>
 </section>

@@ -48,6 +48,24 @@ jobs:
       - name: Check pages and local assets over HTTP
         run: bundle exec ruby scripts/check-site.rb
 
+      # The key is PostHog's public project key. Pull request and local builds keep the null
+      # config in the repository and load no analytics.
+      - name: Configure analytics
+        if: github.event_name != 'pull_request'
+        env:
+          POSTHOG_PUBLIC_KEY: ${{ vars.POSTHOG_PUBLIC_KEY }}
+          POSTHOG_API_URL: ${{ vars.POSTHOG_API_URL }}
+        run: |
+          config=_site/assets/js/analytics-config.js
+          test -f "$config"
+          if [ -z "$POSTHOG_PUBLIC_KEY" ] || [ -z "$POSTHOG_API_URL" ]; then
+            echo "::error::Set the POSTHOG_PUBLIC_KEY and POSTHOG_API_URL Actions variables" >&2
+            exit 1
+          fi
+          settings=$(jq -cn --arg key "$POSTHOG_PUBLIC_KEY" --arg api_host "$POSTHOG_API_URL" \
+            '{key: $key, api_host: $api_host}')
+          printf 'window.iaAnalytics = %s;\n' "$settings" > "$config"
+
       - name: Upload Pages artifact
         if: github.event_name != 'pull_request'
         uses: actions/upload-pages-artifact@v5
