@@ -4,15 +4,7 @@ vat-id: SE559262817501
 contacts:
   email: info@insightarchitectures.com
   tel: "+46730487814"
-  visiting-address: |
-      Insight Architectures AB
-      c/o IOffice Business Center
-      Kungsgatan 60, 111 22
-      Stockholm, Sweden
 social:
-  twitter: 
-    url: https://twitter.com/insightarchs
-    name: "@insightarchs"
   github: 
     url: https://github.com/insight-architectures/
     name: "insight-architectures"

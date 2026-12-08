@@ -1,0 +1,44 @@
+---
+layout: page
+permalink: /contact-us/
+title: Contact
+heading: Get in touch
+eyebrow: Contact
+lead: Tell me what you're building and where it hurts. I usually reply within a couple of working days.
+description: Contact Insight Architectures by email or book a call.
+---
+{%- assign company = site.data.company -%}
+{%- assign me = site.data.team | first -%}
+<section class="py-band">
+  <div class="container-ia">
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <a class="quiet-card" href="mailto:{{ company.contacts.email }}">
+          <div class="eyebrow">Email</div>
+          <h2 class="card-title-ia">{{ company.contacts.email }}</h2>
+          <p>The best way to start: a few lines about your system and what you need.</p>
+          <span class="card-link">Write an email</span>
+        </a>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <a class="quiet-card" href="{{ me.calendly }}" rel="noopener">
+          <div class="eyebrow">Call</div>
+          <h2 class="card-title-ia">Book a call</h2>
+          <p>Pick a time for a short introductory call.</p>
+          <span class="card-link">Open the calendar</span>
+        </a>
+      </div>
+      <div class="col-lg-4">
+        <div class="quiet-card">
+          <div class="eyebrow">Company</div>
+          <dl class="detail-list">
+            <dt>Name</dt><dd>{{ company.name }}</dd>
+            <dt>Org. no.</dt><dd><a href="https://www.allabolag.se/{{ company.org-num | remove: '-' }}" rel="noopener">{{ company.org-num }}</a></dd>
+            <dt>VAT</dt><dd>{{ company.vat-id }}</dd>
+            <dt>Based in</dt><dd>Stockholm, Sweden</dd>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>

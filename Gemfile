@@ -8,6 +8,7 @@ gem "jekyll", "~> 4.4.1"
 group :jekyll_plugins do
   gem "jekyll-seo-tag", "~> 2.9"            # Meta tags, Open Graph, structured data
   gem "jekyll-sitemap", "~> 1.4"            # sitemap.xml
+  gem "jekyll-redirect-from", "~> 0.16"     # Redirects for moved pages (/team/ → /about/)
 end
 
 # Windows and JRuby do not include zoneinfo files.

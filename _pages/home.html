@@ -1,0 +1,148 @@
+---
+permalink: /
+title: Insight Architectures
+description: Insight Architectures is a Stockholm software company. It builds and runs its own products, such as Xilo, and takes on selective architecture work for teams building cloud systems on .NET, AWS and Azure.
+---
+{%- assign founder = site.data.team | first -%}
+<section class="hero blueprint">
+  <div class="container-ia">
+    <div class="eyebrow">Software products &amp; architecture &middot; Stockholm</div>
+    <h1 class="display-ia">Architecture that survives contact with production.</h1>
+    <p class="lead-ia">Insight Architectures is my company. Through it I build and run my own software products, and I help a few teams at a time design cloud systems on .NET, AWS and Azure.</p>
+    <div class="hero-actions">
+      <a class="btn btn-ia" href="/contact-us/">Talk about your system</a>
+      <a class="btn btn-ia-outline" href="#products">See what I build</a>
+    </div>
+  </div>
+</section>
+
+<section id="products" class="py-band band-white">
+  <div class="container-ia">
+    <div class="eyebrow">Products</div>
+    <h2 class="h2-section">Built, shipped and operated here</h2>
+    <p class="lead-ia col-lg-8">Products are where architectural decisions stop being theoretical: I design them, build them and run them, and I live with the trade-offs.</p>
+
+    <a class="quiet-card product-card mt-4" href="https://xilo.work" rel="noopener">
+      <div>
+        <div class="product-mark">Xilo<span class="dot" aria-hidden="true"></span></div>
+        <p class="text-meta mt-1 mb-3">See your time clearly.</p>
+        <p>A time tracker for freelancers, consultants and small teams that helps you understand where your working time goes before you decide what to change.</p>
+        <span class="card-link">Visit xilo.work</span>
+      </div>
+      <ul class="product-facts">
+        <li>Designed, built and operated by Insight Architectures</li>
+        <li>Multi-tenant SaaS with subscriptions, billing and integrations</li>
+        <li>Event-driven workflows, encryption and auditing built in</li>
+      </ul>
+    </a>
+  </div>
+</section>
+
+<section id="consulting" class="py-band">
+  <div class="container-ia">
+    <div class="eyebrow">Consulting</div>
+    <h2 class="h2-section">Selective architecture work</h2>
+    <p class="lead-ia col-lg-8">Alongside the products I take on a small number of engagements, usually part-time and with a clear scope.</p>
+
+    <div class="row g-4 mt-2">
+      <div class="col-md-4">
+        <div class="quiet-card">
+          <h3 class="card-title-ia">Architecture review</h3>
+          <p>An outside look at an existing system: where its complexity sits, what it costs you, and what to change first.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="quiet-card">
+          <h3 class="card-title-ia">Cloud platform design</h3>
+          <p>.NET backends on AWS or Azure: service boundaries, hosting, identity, multi-tenancy, integrations and delivery pipelines, designed for your team to own.</p>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="quiet-card">
+          <h3 class="card-title-ia">Technical advisory</h3>
+          <p>A sparring partner for founders and CTOs making architecture decisions while the product is still taking shape.</p>
+        </div>
+      </div>
+    </div>
+    <a class="card-link" href="/contact-us/">Tell me about your system</a>
+  </div>
+</section>
+
+<section class="py-band band-dark blueprint">
+  <div class="container-ia">
+    <div class="eyebrow">Track record</div>
+    <h2 class="h2-section">From developer to CTO, and back to building</h2>
+    <p class="lead-ia col-lg-8">Twelve years growing one technology organization, then consulting for product companies, and now my own products.</p>
+    <div class="stat-grid">
+      <div class="stat">
+        <div class="stat-figure">4<span class="unit">&rarr;</span>10</div>
+        <div class="stat-label">booking integrations at Vården.se, in weeks rather than months</div>
+      </div>
+      <div class="stat">
+        <div class="stat-figure">12<span class="unit"> yrs</span></div>
+        <div class="stat-label">at Educations Media Group, from .NET developer to CTO</div>
+      </div>
+      <div class="stat">
+        <div class="stat-figure">1M<span class="unit">+</span></div>
+        <div class="stat-label">NuGet downloads across my open-source .NET libraries</div>
+      </div>
+    </div>
+    <p class="mt-4 mb-0"><a href="/customers/">See the client work</a></p>
+  </div>
+</section>
+
+<section class="py-band band-white">
+  <div class="container-ia">
+    <div class="eyebrow">In the open</div>
+    <h2 class="h2-section">Writing and open source</h2>
+    <div class="row g-4 mt-2">
+      <div class="col-md-4">
+        <a class="quiet-card" href="https://renatogolia.com" rel="noopener">
+          <h3 class="card-title-ia">The blog</h3>
+          <p>Practical articles on .NET, ASP.NET Core, AWS, APIs and testing, written from real implementation work.</p>
+          <span class="card-link">renatogolia.com</span>
+        </a>
+      </div>
+      <div class="col-md-4">
+        <a class="quiet-card" href="https://renatogolia.com/about/open-source/" rel="noopener">
+          <h3 class="card-title-ia">Open-source libraries</h3>
+          <p>Configuration providers, AWS Lambda templates, contract-first API tooling and testing helpers for .NET.</p>
+          <span class="card-link">See the projects</span>
+        </a>
+      </div>
+      <div class="col-md-4">
+        <a class="quiet-card" href="https://docs.insightarchitectures.com/unit-testing-csharp" rel="noopener">
+          <h3 class="card-title-ia">Unit Testing in C#</h3>
+          <p>A free guide collecting the testing practices and techniques I have developed and taught over the years.</p>
+          <span class="card-link">Read the guide</span>
+        </a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-band">
+  <div class="container-ia">
+    <div class="founder">
+      <img class="founder-photo" src="/assets/images/team/{{ founder.id }}.jpg" alt="{{ founder.first_name }} {{ founder.last_name }}" width="300" height="400" loading="lazy">
+      <div>
+        <div class="eyebrow">Founder</div>
+        <h2 class="h2-section">{{ founder.first_name }} {{ founder.last_name }}</h2>
+        <p class="lead-ia">I'm a software architect from Naples, living in Stockholm since 2008.</p>
+        <p>I started as a .NET developer and moved through software architecture, technical leadership and the CTO role before founding Insight Architectures in 2020 to get back to hands-on architecture. A recurring theme in my work is reducing the infrastructure and framework plumbing developers have to deal with, so they can spend their time on the product.</p>
+        <a class="card-link" href="/about/">More about me</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-band-lg band-dark blueprint">
+  <div class="container-ia container-narrow text-center">
+    <h2 class="h2-section">Have a system that needs an architect's eye?</h2>
+    <p class="lead-ia">Tell me what you're building and where it hurts. I'll tell you honestly whether I can help.</p>
+    <div class="hero-actions justify-content-center">
+      <a class="btn btn-ia" href="mailto:{{ site.data.company.contacts.email }}">Email me</a>
+      <a class="btn btn-ia-outline" href="{{ founder.calendly }}" rel="noopener">Book a call</a>
+    </div>
+  </div>
+</section>

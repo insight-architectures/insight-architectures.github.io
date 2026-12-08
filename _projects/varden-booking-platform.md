@@ -2,7 +2,6 @@
 title: Booking Platform
 permalink: customers/varden/booking-platform/
 customer: varden
-publish: true
 short_description: |
     The Booking Platform is a system built to facilitate the integration of the many booking providers available in the healthcare space with Vården's platform. This system allows Vården to quickly integrate new providers and onboard their customers on its platform.
 tags:
@@ -27,9 +26,9 @@ reviews:
 
 The Booking Platform is a system built to facilitate the integration of the many booking providers available in the healthcare space with Vården's platform.
 
-When Vården contacted us, they had a need for quickly increase the pace they were able to onboard new booking providers. The Booking Platform solves this need by exposing a unified programming interface to query each provider for available time slots and reserve treatments.
+When Vården contacted us, they needed to increase the pace at which they could onboard new booking providers. The Booking Platform solves this need by exposing a unified programming interface to query each provider for available time slots and reserve treatments.
 
-Once built and rolled out, the Vården development team is tasked to take ownership of the platform and expand the park of integrated providers.
+Once built and rolled out, the Vården development team is tasked to take ownership of the platform and expand the set of integrated providers.
 
 ### Architecture
 
@@ -60,9 +59,9 @@ Finally, the typed client library mentioned in the paragraph above is another si
 
 ### Continuous integration
 
-Like many modern systems, the Booking Platform has a fully defined continuous integration pipeline that reacts to any change to the main Git repository. The pipeline is managed by [CircleCI][13] and is composed by different jobs depending on whether the change has been pushed to the default branch or to a pull request branch.
+Like many modern systems, the Booking Platform has a fully defined continuous integration pipeline that reacts to any change to the main Git repository. The pipeline is managed by [CircleCI][13] and is composed of different jobs depending on whether the change has been pushed to the default branch or to a pull request branch.
 
-The CI pipeline is responsible of building, testing, packaging and deploying the artifacts to the proper environment.
+The CI pipeline is responsible for building, testing, packaging and deploying the artifacts to the proper environment.
 
 Whilst all changes to the main branch are eventually deployed to the Development environment, GitHub releases are used to initiate the steps of the pipelines to deploy the artifacts into the Staging environment and, after manual approval, to the Production environment.
 
@@ -72,7 +71,7 @@ Tools like the AWS CLI, the AWS tools for PowerShell, the .NET SDK and custom Ci
 
 Given the complexity of the platform, several automated testing strategies were adopted to ensure the correctness and overall design of the system.
 
-Each service is accompaigned by a throrough set of unit tests developed with [NUnit][8] with the addition of libraries like [Moq][10] and [AutoFixture][9]. These libraries help reduce the amount of code needed thus making each unit test much more expressive and its intent very clear.
+Each service is accompanied by a thorough set of unit tests developed with [NUnit][8] with the addition of libraries like [Moq][10] and [AutoFixture][9]. These libraries help reduce the amount of code needed thus making each unit test much more expressive and its intent very clear.
 
 While unit tests ensure that every service is behaving as expected, two layers of integration tests are added to verify that the system as a whole behaves as expected.
 

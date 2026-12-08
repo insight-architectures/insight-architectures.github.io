@@ -1,17 +1,15 @@
-pages:
-  - path: /_pages/team.md
-    url: /team/
-    label: Our team
-  - path: /_pages/customers.md
+# Main navigation. `section` marks the link active when the page URL contains it.
+links:
+  - label: Products
+    url: /#products
+  - label: Consulting
+    url: /#consulting
+  - label: Clients
     url: /customers/
-    label: Our customers
-  - path: /_pages/contact.md
-    url: /contact-us/
-    label: Contact us
-  # - path: /_pages/home.md
-  #   isHome: true
-  #   sections:
-  #     - label: About us
-  #       url: "/#about-us"
-  #     - label: Contact
-  #       url: "/#contact"
+    section: /customers/
+  - label: About
+    url: /about/
+    section: /about/
+cta:
+  label: Contact
+  url: /contact-us/

@@ -1,0 +1,26 @@
+---
+layout: page
+permalink: /customers/
+title: Clients
+eyebrow: Clients
+lead: Consulting work done through Insight Architectures, from architecture of new platforms to delivery infrastructure.
+description: Clients of Insight Architectures, including Vården.se and Rovio Entertainment.
+---
+{%- assign customers = site.customers | sort: "order" -%}
+<section class="py-band">
+  <div class="container-ia">
+    <div class="row g-4">
+      {%- for customer in customers %}
+      <div class="col-md-6">
+        <a class="quiet-card" href="{{ customer.url }}">
+          <div class="eyebrow">{{ customer.engagement }}</div>
+          <h2 class="card-title-ia">{{ customer.title }}</h2>
+          <p>{{ customer.short_description }}</p>
+          <p class="text-meta mb-0">{{ customer.role }} &middot; {{ customer.period }}</p>
+          <span class="card-link">Read more</span>
+        </a>
+      </div>
+      {%- endfor %}
+    </div>
+  </div>
+</section>
