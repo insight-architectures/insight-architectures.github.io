@@ -14,7 +14,7 @@ Encoding.default_external = Encoding::UTF_8
 site = File.expand_path("../_site", __dir__)
 abort "Build the site first with bundle exec jekyll build" unless File.directory?(site)
 
-PAGES = %w[/ /about/ /customers/ /customers/varden/ /customers/rovio/ /customers/varden/booking-platform/ /contact-us/].freeze
+PAGES = %w[/ /about/ /approach/ /customers/ /customers/varden/ /customers/rovio/ /customers/varden/booking-platform/ /contact-us/].freeze
 
 # Moved pages and where they must redirect to.
 REDIRECTS = { "/team/" => "/about/" }.freeze

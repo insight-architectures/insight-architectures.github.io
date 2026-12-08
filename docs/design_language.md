@@ -66,7 +66,9 @@ The site implements it in `assets/css/ia-theme.css` (fonts and tokens) and `asse
    to action, with white headings and orange links.
 6. **Node lists.** Small orange squares on a hairline mark list items in the product facts
    (`.product-facts`) and the experience timeline (`.timeline`).
-7. **Figures** (`.stat-figure`). Large white numbers on ink with the unit or arrow in orange.
+7. **Principles** (`.principle`). Mono orange numbers (01, 02, …) beside each principle on the
+   Approach page, separated by hairlines, with an orange-ruled "In practice" line (`.principle-proof`).
+8. **Figures** (`.stat-figure`). Large white numbers on ink with the unit or arrow in orange.
 
 ## Layout
 
